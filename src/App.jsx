@@ -14,6 +14,12 @@ const App = () => {
     event.preventDefault()
     if (newName.trim() === '') return
 
+    const nameExists = persons.some((person) => person.name === newName)
+    if (nameExists) {
+      alert(`${newName} is already added to phonebook`)
+      return
+    }
+
     const personObject = {
       name: newName
     }

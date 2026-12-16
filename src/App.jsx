@@ -32,9 +32,27 @@ const App = () => {
     event.preventDefault()
     if (newName.trim() === '') return
 
-    const nameExists = persons.some((person) => person.name === newName)
-    if (nameExists) {
-      alert(`${newName} is already added to phonebook`)
+    const existingPerson = persons.find((person) => person.name === newName)
+
+    if (existingPerson) {
+      if (
+        window.confirm(
+          `${newName} is already added to phonebook, replace the old number with a new one?`
+        )
+      ) {
+        const updatePerson = { ...existingPerson, number: newNumber }
+        personService
+          .update(existingPerson.id, updatePerson)
+          .then((returnedPerson) => {
+            setPersons(
+              persons.map((person) =>
+                person.id !== existingPerson.id ? person : returnedPerson
+              )
+            )
+            setNewName('')
+            setNewNumber('')
+          })
+      }
       return
     }
 

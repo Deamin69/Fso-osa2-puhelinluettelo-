@@ -24,6 +24,11 @@
       "name": "Jorma Jaakonen",
       "number": "050-1235468",
       "id": "_sefz9Om7vU"
+    },
+    {
+      "name": "Pirjo Paakeli",
+      "number": "040-4561236",
+      "id": "NeBjiewHM6E"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -3,18 +3,27 @@ import personService from './services/persons'
 import Filter from './components/Filter'
 import PersonForm from './components/PersonForm'
 import Persons from './components/Persons'
+import Notification from './components/Notification'
 
 const App = () => {
   const [persons, setPersons] = useState([])
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
   const [filter, setFilter] = useState('')
+  const [notification, setNotification] = useState(null)
 
   useEffect(() => {
     personService.getAll().then((initialPersons) => {
       setPersons(initialPersons)
     })
   }, [])
+
+  const showNotification = (text, type = 'success') => {
+    setNotification({ text, type })
+    setTimeout(() => {
+      setNotification(null)
+    }, 4000)
+  }
 
   const handleNameChange = (event) => {
     setNewName(event.target.value)
@@ -51,6 +60,7 @@ const App = () => {
             )
             setNewName('')
             setNewNumber('')
+            showNotification(`Updated ${returnedPerson.name}'s number`, 'success')
           })
       }
       return
@@ -65,6 +75,7 @@ const App = () => {
       setPersons(persons.concat(returnedPerson))
       setNewName('')
       setNewNumber('')
+      showNotification(`Added ${returnedPerson.name}`, 'success')
     })
   }
 
@@ -72,6 +83,7 @@ const App = () => {
     if (window.confirm(`Delete ${name} ?`)) {
       personService.remove(id).then(() => {
         setPersons(persons.filter((person) => person.id !== id))
+        showNotification(`Deleted ${name}`, 'success')
       })
     }
   }
@@ -85,6 +97,11 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification
+        message={notification ? notification.text : null}
+        type={notification ? notification.type : 'success'}
+      />
+
       <Filter filter={filter} handleFilterChange={handleFilterChange} />
 
       <h3>Add a new</h3>

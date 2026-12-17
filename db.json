@@ -19,11 +19,6 @@
       "name": "Mary Poppendick",
       "number": "39-23-6423122",
       "id": "4"
-    },
-    {
-      "name": "Jorma Jaakonen",
-      "number": "050-1235468",
-      "id": "_sefz9Om7vU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

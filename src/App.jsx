@@ -62,6 +62,12 @@ const App = () => {
             setNewNumber('')
             showNotification(`Updated ${returnedPerson.name}'s number`, 'success')
           })
+          .catch(() => {
+            showNotification(
+              `information of ${existingPerson.name} has already been removed from server`, 'error'
+            )
+            setPersons(persons.filter((person) => person.id !== existingPerson.id))
+          })
       }
       return
     }
